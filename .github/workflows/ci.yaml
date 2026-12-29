@@ -11,11 +11,16 @@ jobs:
     steps:
       - name: code checkout
         uses: actions/checkout@v7
+      
+      - name: Set up JDK and Maven cache
+        uses: actions/setup-java@v6
+        with:
+          java-version: '21'       
+          distribution: 'temurin' 
+          cache: 'maven' 
 
-        
-
-
-
+      - name: run java code linter 
+        run: mvn checkstyle:check
 
 
 
