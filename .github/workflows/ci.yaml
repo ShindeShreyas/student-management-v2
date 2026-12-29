@@ -22,5 +22,7 @@ jobs:
       - name: run java code linter 
         run: mvn checkstyle:check
 
+      - name: compile the source code 
+        run: mvn clean compile 
 
 
