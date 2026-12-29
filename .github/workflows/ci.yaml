@@ -68,4 +68,3 @@ jobs:
 
       - name: Push Image to DockerHub
         run: docker push ${{ vars.DOCKERHUB_USERNAME }}/student:latest
-
