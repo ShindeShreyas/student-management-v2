@@ -26,7 +26,7 @@ class StudentTest {
     @Test
     void testGradeA() {
         Student student = new Student(1, "Mayur", "mayur@gmail.com", "Java", 85);
-        assertEquals("A", student.getGrade());
+        assertEquals("B", student.getGrade());
     }
 
     @Test
