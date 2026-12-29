@@ -45,3 +45,23 @@ jobs:
           name: student-management-war
           path: target/student-management-v2.war
           retention-days: 5
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Docker Build 
+        run: docker build --no-cache -t ${{ vars.DOCKERHUB_USERNAME }}/student:latest .
+      
+      - name: Trivy Image Scanning
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: '${{ vars.DOCKERHUB_USERNAME }}/student:latest'
+          format: 'table'
+          scanners: 'vuln'
+          vuln-type: 'os,library'
+          severity: 'HIGH,CRITICAL'
+          ignore-unfixed: true
+          exit-code: '1'
