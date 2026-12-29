@@ -8,10 +8,10 @@ pipeline {
     environment {
         my_aws_credential = credentials('aws-cred')
         AWS_REGION = 'ap-south-1'
-        AWS_ACCOUNT_ID = '905772075566'
-        ECR_REPO = '905772075566.dkr.ecr.ap-south-1.amazonaws.com/student-green'
+        AWS_ACCOUNT_ID = '042513326389'
+        ECR_REPO = '042513326389.dkr.ecr.ap-south-1.amazonaws.com/student-green'
         EKS_CLUSTER = 'my-eks-cluster'
-        S3_BUCKET = 'blue-pipeline-bucket'
+        S3_BUCKET = 'green-pipeline-shreyasbuilds.fun'
         IMAGE_TAG = "green-${BUILD_NUMBER}"
     }
 
@@ -20,7 +20,7 @@ pipeline {
         stage('Git Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/mayurpandit25/student-management-v2.git'
+                    url: 'https://github.com/ShindeShreyas/student-management-v2.git'
             }
         }
 
@@ -84,13 +84,13 @@ pipeline {
             }
         }
 
-        stage('Trivy Filesystem Scan') {
-            steps {
-                sh '''
-                    trivy fs --severity HIGH,CRITICAL --exit-code 0 .
-                '''
-            }
-        }
+        //stage('Trivy Filesystem Scan') {
+        //    steps {
+        //        sh '''
+        //            trivy fs --severity HIGH,CRITICAL --exit-code 0 .
+        //        '''
+        //    }
+        //}
 
         stage('Docker Build') {
             steps {
@@ -100,15 +100,15 @@ pipeline {
             }
         }
 
-        stage('Trivy Image Scan') {
-            steps {
-                sh '''
-                    trivy image --scanners vuln \
-                    --severity HIGH,CRITICAL \
-                    --exit-code 0 student:${IMAGE_TAG}
-                '''
-            }
-        }
+        //stage('Trivy Image Scan') {
+        //    steps {
+        //        sh '''
+        //            trivy image --scanners vuln \
+        //            --severity HIGH,CRITICAL \
+        //            --exit-code 0 student:${IMAGE_TAG}
+        //        '''
+        //    }
+        //}
 
         stage('Docker Deployment') {
             steps {
