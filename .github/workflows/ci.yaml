@@ -25,4 +25,7 @@ jobs:
       - name: compile the source code 
         run: mvn clean compile 
 
+      - name: run test cases 
+        run: mvn test
+
 
