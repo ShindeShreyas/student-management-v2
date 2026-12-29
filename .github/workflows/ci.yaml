@@ -30,3 +30,10 @@ jobs:
 
       - name: Make Java Build 
         run: mvn package -DskipTests
+
+      - name: 'Upload Artifact'
+        uses: actions/upload-artifact@v4
+        with:
+          name: student-management-war
+          path: target/student-management-v2.war
+          retention-days: 5
