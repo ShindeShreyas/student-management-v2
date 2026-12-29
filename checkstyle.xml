@@ -1,4 +1,3 @@
-
 <?xml version="1.0"?>
 
 <!DOCTYPE module PUBLIC
@@ -7,25 +6,18 @@
 
 <module name="Checker">
 
-    <!-- Check for tab characters -->
     <module name="FileTabCharacter"/>
 
-    <!-- Check for newline at end of file -->
     <module name="NewlineAtEndOfFile"/>
 
-    <!-- Java code checking rules -->
     <module name="TreeWalker">
 
-        <!-- Check variable naming conventions -->
         <module name="MemberName"/>
 
-        <!-- Check method naming conventions -->
         <module name="MethodName"/>
 
-        <!-- Check class naming conventions -->
         <module name="TypeName"/>
 
-        <!-- Check parameter naming conventions -->
         <module name="ParameterName"/>
 
     </module>
